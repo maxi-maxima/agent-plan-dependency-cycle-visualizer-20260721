@@ -28,9 +28,19 @@ Expected output includes:
 Cycle detected: design-api -> write-client -> design-api
 ```
 
+## Export a graph file
+Use `--write-mermaid` when you want a committed CI artifact, PR comment attachment, or documentation snippet instead of only terminal output:
+
+```bash
+python agent_plan_dependency_cycle_visualizer.py examples/plan.json --write-mermaid plan.mmd
+```
+
+The exporter now uses Mermaid-safe node identifiers, so task ids such as `design-api` or `write client` stay readable as labels without breaking Mermaid parsing.
+
 ## Self-check
 ```bash
 python agent_plan_dependency_cycle_visualizer.py examples/plan.json --mermaid || true
+python agent_plan_dependency_cycle_visualizer.py examples/plan.json --write-mermaid /tmp/plan.mmd || true
 ```
 Some checks intentionally return non-zero when risks are found.
 
