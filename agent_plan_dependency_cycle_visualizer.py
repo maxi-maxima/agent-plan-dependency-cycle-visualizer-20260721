@@ -49,7 +49,7 @@ def main(argv=None):
     if missing:
         print('Missing dependencies: '+', '.join(f'{n}->{d}' for n,d in missing))
     if cyclic:
-        print('Cycle detected: '+ ' -> '.join(cyclic+[cyclic[0]]))
+        print('Cycle detected: '+ ' -> '.join(cyclic))
     else: print('No cycles. Execution order: '+', '.join(order))
     if a.mermaid: print('\n'+mermaid(deps))
     return 2 if cyclic or missing else 0
