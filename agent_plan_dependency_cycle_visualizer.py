@@ -19,7 +19,20 @@ def analyze(tasks):
         for m in graph[n]:
             indeg[m]-=1
             if indeg[m]==0:q.append(m)
-    cyclic=sorted([n for n,v in indeg.items() if v>0])
+    stuck=set(n for n,v in indeg.items() if v>0)
+    cyclic=[]
+    visiting=set(); visited=set(); stack=[]
+    def dfs(n):
+        nonlocal cyclic
+        visiting.add(n); stack.append(n)
+        for d in deps.get(n,set()):
+            if d not in stuck: continue
+            if d in visiting:
+                i=stack.index(d); cyclic=stack[i:]+[d]; return True
+            if d not in visited and dfs(d): return True
+        visiting.remove(n); visited.add(n); stack.pop(); return False
+    for n in sorted(stuck):
+        if n not in visited and dfs(n): break
     return order, cyclic, missing, deps
 
 def mermaid(deps):
