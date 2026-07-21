@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "design-api",
+      "depends_on": [
+        "write-client"
+      ]
+    },
+    {
+      "id": "write-client",
+      "depends_on": [
+        "design-api"
+      ]
+    },
+    {
+      "id": "write-tests",
+      "depends_on": [
+        "design-api"
+      ]
+    }
+  ]
+}
